@@ -1,0 +1,26 @@
+TestCaseID,Module,Title,Preconditions,TestSteps,ExpectedResult,Priority,Type
+TC-001,Registration,Valid customer email accepted,Registration form open,Enter valid email user@example.com and required fields then submit,Account created with confirmation state,High,Positive
+TC-002,Registration,Reject email missing @ symbol,Registration form open,Enter userexample.com and submit,Validation error highlights email format requirement,High,Negative
+TC-003,Registration,Reject email with whitespace,Registration form open,Enter user name@example.com and submit,Form blocks submission with invalid email error,Medium,Negative
+TC-004,Registration,Reject empty full name field,Registration form open,Leave full_name blank and submit,Field error prevents empty profile creation,Medium,Boundary
+TC-005,Search,Filter trips by origin and destination,Scheduled trips seeded,Select Phnom Penh to Siem Reap and search,Matching scheduled trips display with available seats,High,Positive
+TC-006,Search,No matching route shows empty state,No trips match Kampot to Kratie,Search Kampot to Kratie,Friendly empty-state message shown without errors,Low,Positive
+TC-007,Search,Valid search date window accepted,Search form open,Set start_date 2026-12-15 and end_date 2026-12-20,Query executes normally and renders trips in range,High,Positive
+TC-008,Search,Reject return/end date earlier than start date,Search form open,Set start_date 2026-12-20 and end_date 2026-12-15,Validation rejects inverted date window,High,Negative
+TC-009,Reservation,Reserve 1 seat (lower boundary),Trip has 10 remaining seats,Select 1 seat and confirm reservation,Reservation confirmed and remaining seats drop to 9,Critical,Boundary
+TC-010,Reservation,Reserve maximum allowed seats per booking (10),Trip has 15 remaining seats,Select 10 seats and confirm reservation,Reservation succeeds and remaining seats drop to 5,High,Boundary
+TC-011,Reservation,Reject 0 seats requested (below lower boundary),Trip has 10 remaining seats,Attempt to submit 0 seats,Validation rejects non-positive seat count,High,Boundary
+TC-012,Reservation,Reject 11 seats requested (above max 10 limit),Trip has 20 remaining seats,Attempt to submit 11 seats,Validation enforces max 10 seats per reservation,High,Boundary
+TC-013,Reservation,Reject overbooking when requested > remaining,Trip has 3 remaining seats,Attempt to reserve 4 seats,Domain error rejects booking and seats stay 3,Critical,Negative
+TC-014,Reservation,Exact remaining seat exhaustion,Trip has 2 remaining seats,Reserve final 2 seats,Booking succeeds and remaining seats become 0,Critical,Boundary
+TC-015,Reservation,Block duplicate same-trip or simultaneous-departure booking,Customer 101 holds confirmed seat on Trip 5 (08:00),Customer 101 submits another seat on Trip 5 or Trip 9 departing at 08:00,System rejects duplicate same-trip and departure-time conflict bookings,High,Negative
+TC-016,Pricing,Compute total fare without promo code,Trip fare is $14.50,Reserve 3 seats without promo code,Total fare equals $43.50,High,Positive
+TC-017,Pricing,Apply valid 10% promo code SAVE10,Trip fare is $20.00,Reserve 2 seats with SAVE10,Total fare equals $36.00 (10% discount),Medium,Positive
+TC-018,Pricing,Reject unknown promo code,Reservation checkout open,Apply invalid code BADCODE99,System rejects unknown promo without altering fare,Medium,Negative
+TC-019,Cancellation,Cancel booking >= 24h before departure,Confirmed booking 36h before departure,Click Cancel Reservation,Reservation cancelled and full 100% refund / seat release applied,Critical,Positive
+TC-020,Cancellation,Cancel booking at exact 24h boundary,Confirmed booking exactly 24h before departure,Click Cancel Reservation,Full cancellation eligibility honored cleanly,High,Boundary
+TC-021,Cancellation,Cancel booking < 24h before departure triggers policy fee,Confirmed booking 6h before departure,Click Cancel Reservation,Cancelled with 25% late-cancellation fee policy flagged,High,Boundary
+TC-022,Cancellation,Block cancelling an already cancelled booking,Reservation already status=cancelled,Trigger cancel action again,Idempotent guard prevents duplicate seat release,High,Negative
+TC-023,Evaluation,Allow rating 5 for checked-in completed trip,Trip completed and passenger checked in present,Submit rating 5 with comment,Evaluation saved and displayed on trip summary,High,Positive
+TC-024,Evaluation,Block evaluation from absent/unverified passenger,Trip completed but passenger absent,Attempt to submit rating 4,Evaluation rejected with attendance eligibility notice,High,Negative
+TC-025,Evaluation,Reject out-of-range rating (0 or 6),Eligible passenger on completed trip,Attempt rating 0 or 6,Rating validation enforces integer bounds 1 to 5,Medium,Boundary
